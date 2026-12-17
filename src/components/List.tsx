@@ -34,8 +34,6 @@ export type ListDensity = "default" | "compact" | number;
 
 export interface ListProps extends Omit<HTMLAttributes<HTMLUListElement>, "title"> {
   density?: ListDensity;
-  /** Name shown on the left of the header, after the select-all checkbox. */
-  title?: ReactNode;
   /** Toolbar content shown above the rows, e.g. filters and buttons. */
   header?: ReactNode;
   /** Adds a checkbox to every ListItem that has a `value`, and a select-all checkbox to the header. */
@@ -51,7 +49,6 @@ export interface ListProps extends Omit<HTMLAttributes<HTMLUListElement>, "title
 
 export function List({
   density = "default",
-  title,
   header,
   selectable = false,
   selected = [],
@@ -94,7 +91,7 @@ export function List({
 
   return (
     <ListContext.Provider value={ctx}>
-      {(title || header || selectable) && (
+      {(header || selectable) && (
         <div className="panel-header list-header" style={densityStyle}>
           {selectable && (
             <Checkbox
@@ -103,7 +100,6 @@ export function List({
               onToggle={selection.toggleAll}
             />
           )}
-          {title && <h2 className="list-header-title">{title}</h2>}
           {selectable && selectedCount > 0 && <span className="list-header-count">{selectedCount} selected</span>}
           {header && <div className="panel-header-end">{header}</div>}
         </div>

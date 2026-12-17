@@ -95,8 +95,6 @@ const toTrack = (width: string | number | undefined) =>
 
 export interface TableProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   density?: TableDensity;
-  /** Name shown on the left of the header bar above the table. */
-  title?: ReactNode;
   /** Toolbar content in the header bar above the table, e.g. filters and buttons. */
   header?: ReactNode;
   /** Adds a checkbox to every TableRow that has a `value`, and a select-all checkbox to the TableHead. */
@@ -117,7 +115,6 @@ export interface TableProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
 
 export function Table({
   density = "default",
-  title,
   header,
   selectable = false,
   selected = [],
@@ -181,9 +178,8 @@ export function Table({
 
   return (
     <TableContext.Provider value={ctx}>
-      {(title || header) && (
+      {header && (
         <div className="panel-header list-header">
-          {title && <h2 className="list-header-title">{title}</h2>}
           {selectable && selection.selectedCount > 0 && (
             <span className="list-header-count">{selection.selectedCount} selected</span>
           )}

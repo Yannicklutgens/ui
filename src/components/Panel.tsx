@@ -1,6 +1,8 @@
 import { CSSProperties, HTMLAttributes, ReactNode, useEffect, useRef, useState } from "react";
 
-export interface PanelProps extends HTMLAttributes<HTMLDivElement> {
+export interface PanelProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
+  /** Heading on the left of the header, before headerStart. */
+  title?: ReactNode;
   /** Toolbar content on the left side of the header, e.g. buttons. */
   headerStart?: ReactNode;
   /** Toolbar content on the right side of the header, e.g. buttons. */
@@ -24,6 +26,7 @@ export interface PanelProps extends HTMLAttributes<HTMLDivElement> {
 
 /** Bordered box around content, with optional header and footer toolbars. */
 export function Panel({
+  title,
   headerStart,
   headerEnd,
   footerStart,
@@ -77,8 +80,9 @@ export function Panel({
 
   return (
     <div ref={ref} className={classes} style={{ ...scrollStyle, ...style }} {...rest}>
-      {(headerStart || headerEnd) && (
+      {(title || headerStart || headerEnd) && (
         <div className="panel-header">
+          {title && <h2 className="panel-header-title">{title}</h2>}
           {headerStart && <div className="panel-header-start">{headerStart}</div>}
           {headerEnd && <div className="panel-header-end">{headerEnd}</div>}
         </div>

@@ -29,8 +29,8 @@ An item with `items` instead of `onSelect` is a submenu, opened on hover or with
 `Panel` is a bordered box with 16px body padding (`--panel-padding`); tables and Lists inside it
 stay flush automatically, and `flush` drops the padding for other edge-to-edge content. Pass
 `headerStart` and/or `headerEnd` for a toolbar header with content on the left and/or right;
-without them it is just the box, and a `List` inside it shows its own header in the same style.
-`title` on a List shows a heading on the left of its header, after the select-all checkbox, styled like a smaller `PageHeader` title.
+`title` shows a heading on the left of the header, before `headerStart`, styled like a smaller `PageHeader` title;
+without any of them it is just the box, and a `List` inside it shows its own header in the same style.
 `hideTrailingOnMobile` on a List takes each row's `trailing` slot out of the row below 480px, so the description
 uses the full width. On touch, the controls sit behind the row instead and are revealed by swiping it left; one row is
 open at a time, and a tap on the row or anywhere else closes it. A row's `leadingActions` (buttons at the start of the row, inline after
@@ -47,7 +47,8 @@ Below 480px, lists that aren't `compact` also get bigger, touch-friendly rows (1
 `leadingActions`/`trailing` and swipe panels with `hideTrailingOnMobile`), plus sortable columns:
 
 ```tsx
-<Table title="Werk dagen" sort={sort} onSortChange={setSort} selectable selected={sel} onSelectedChange={setSel} hideTrailingOnMobile>
+<Panel title="Werk dagen">
+<Table sort={sort} onSortChange={setSort} selectable selected={sel} onSelectedChange={setSel} hideTrailingOnMobile>
   <TableHead>
     <TableHeader sortKey="date" width="1fr">Datum</TableHeader>
     <TableHeader sortKey="hours" align="right" hideOnMobile>Uren</TableHeader>
@@ -59,6 +60,7 @@ Below 480px, lists that aren't `compact` also get bigger, touch-friendly rows (1
     </TableRow>
   ))}
 </Table>
+</Panel>
 ```
 
 It is a CSS grid (`role="table"`) rather than a `<table>`, so rows can be links and slide; each row is a subgrid,
